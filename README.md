@@ -275,7 +275,7 @@ On intense days, I’d move from Java to Python and catch myself typing **Java s
 
 In **2016**, at a university hackathon, our team got **JavaScript running inside Java** (the details are fuzzy now) to solve a niche problem—we placed and won prizes. That idea stuck: **multiple languages, one place**.
 
-Fang is those threads combined: coordination without splitting everything into separate repos and processes by hand. I’d wanted to try something like this for years. With a bit of **AI assistance** and a bout of **insomnia**, I finally built the first version on the night of **27–28 March 2026**.
+Fang is those threads combined: coordination without splitting everything into separate repos and processes by hand. I’d wanted to try something like this for years. With a lot of **AI assistance** and a bout of **insomnia**, I finally built the first version on the night of **27–28 March 2026**.
 
 If you read this far: thanks—and feel free to say hello on [X](https://x.com/c-spydo) or [LinkedIn](https://www.linkedin.com/in/c-spydo/). (Links are also under **[Credits](#credits)**.)
 
