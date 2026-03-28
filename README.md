@@ -287,6 +287,6 @@ Samson
 Fang is created and maintained by **Samson Okemakinde**.
 
 - GitHub: [@C-Spydo](https://github.com/C-Spydo)
-- X (Twitter): [@c-spydo](https://x.com/c-spydo)
+- X (Twitter): [@c-spydo](https://x.com/c_spydo)
 - LinkedIn: [c-spydo](https://www.linkedin.com/in/c-spydo/)
 
