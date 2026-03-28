@@ -2,7 +2,7 @@
 
 **Multiple languages, one file, one program.**
 
-Fang is a small **host language** that **coordinates execution across multiple languages**. You write orchestration, control flow, and data here; when another runtime’s libraries or syntax fit better, you call it in `**run … :` blocks**, with variables passed in and values returned over a **JSON** bridge.
+Fang is a small **host language** that **coordinates execution across multiple languages**. You write orchestration, control flow, and data here; when another runtime’s libraries or syntax fit better, you call it in **`run … :` blocks**, with variables passed in and values returned over a **JSON** bridge.
 
 **Supported embedded runtimes** (each needs the matching command on your `PATH`):
 
@@ -15,9 +15,11 @@ Fang is a small **host language** that **coordinates execution across multiple l
 | PHP        | `run php:`                     | `php`     |
 
 
-The interpreter itself is implemented in **Python**.
+**Implementation:** Fang is **Python-based**—the lexer, parser, tree-walk interpreter, CLI, and subprocess bridges all run on **Python 3.10+**. Embedded blocks still invoke each language’s own interpreter (`python3`, `node`, etc.) as separate processes.
 
 ## Installation
+
+Install from source today; **`pip install fang-lang` via PyPI is planned soon** (same package name as in `pyproject.toml`).
 
 1. **Prerequisites:** Python **3.10 or newer** (`python3 --version`).
 2. **Clone and install** (editable install so the `fang` CLI points at this checkout):
@@ -33,7 +35,7 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .
 ```
 
-1. **Verify:**
+3. **Verify:**
 
 ```bash
 fang help
