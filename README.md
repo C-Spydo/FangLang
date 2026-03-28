@@ -1,14 +1,26 @@
 # Fang
 
-A minimal multi-runtime DSL that coordinates Python and PHP execution from a simple host language.
+**Multiple languages, one file, one program.**
+
+Fang is a small **host language** that **coordinates execution across multiple languages**. You write orchestration, control flow, and data here; when another runtime’s libraries or syntax fit better, you call it in `**run … :` blocks**, with variables passed in and values returned over a **JSON** bridge.
+
+**Supported embedded runtimes** (each needs the matching command on your `PATH`):
+
+
+| Language   | `run` syntax                   | Command   |
+| ---------- | ------------------------------ | --------- |
+| Python     | `run python:`                  | `python3` |
+| JavaScript | `run javascript:` or `run js:` | `node`    |
+| Ruby       | `run ruby:` or `run rb:`       | `ruby`    |
+| PHP        | `run php:`                     | `php`     |
+
+
+The interpreter itself is implemented in **Python**.
 
 ## Installation
 
-### From GitHub (recommended)
-
 1. **Prerequisites:** Python **3.10 or newer** (`python3 --version`).
-
-2. **Clone and install** (editable install so `fang` points at this checkout):
+2. **Clone and install** (editable install so the `fang` CLI points at this checkout):
 
 ```bash
 git clone https://github.com/<your-org-or-user>/<repo>.git
@@ -21,7 +33,7 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .
 ```
 
-3. **Verify:**
+1. **Verify:**
 
 ```bash
 fang help
@@ -30,10 +42,6 @@ fang run examples/hello.fang
 
 The `fang` command is available while the venv is activated (or wherever `pip` installed scripts — often `~/.local/bin` if you used `pip install --user`).
 
-### Without cloning
-
-If you publish the package to PyPI later, users could run `pip install fang-lang` instead; until then, cloning + `pip install -e .` is the path.
-
 ### pip index issues
 
 If `pip install` fails because a corporate/private PyPI index is misconfigured, try:
@@ -41,10 +49,6 @@ If `pip install` fails because a corporate/private PyPI index is misconfigured, 
 ```bash
 pip install -e . --index-url https://pypi.org/simple/
 ```
-
-### Editor support (VS Code / Cursor)
-
-A sibling folder **`fang-vscode`** provides syntax highlighting for `.fang` files (including embedded `run python:` / `run php:` / etc.). Install the extension from that directory via **Developer: Install Extension from Location…**.
 
 ## Quick Start
 
@@ -189,30 +193,26 @@ for key, value in config:
 
 ## Embedded Runtimes
 
-Bridge to **Python**, **JavaScript**, **Ruby**, or **PHP** with `run` blocks. Host variables are automatically passed in, and results flow back seamlessly:
+Host variables are passed into each block and return values flow back. Example:
 
 ```
 nums = [1, 2, 3]
 
-// Python
 squares = run python:
     return [n ** 2 for n in nums]
 
-// JavaScript (also: run js)
 doubled = run javascript:
     return nums.map(n => n * 2)
 
-// Ruby (also: run rb)
 total = run ruby:
     return nums.reduce(:+)
 
-// PHP
 sum = run php:
     $result = array_sum($nums);
     return $result;
 ```
 
-Data flows between runtimes via JSON — the result of one `run` block can be used in another.
+Data moves between steps as JSON-compatible values, so the output of one `run` block can feed the next.
 
 ## Data Types
 
@@ -220,17 +220,19 @@ All values are JSON-compatible: `number`, `string`, `boolean`, `list`, `object`,
 
 ## Built-in Functions
 
-| Function | Description |
-|---|---|
-| `range(start, end)` | Generate a list of integers |
-| `len(value)` | Length of string, list, or object |
-| `str(value)` | Convert to string |
-| `int(value)` | Convert to integer |
-| `float(value)` | Convert to float |
-| `type(value)` | Get type name |
-| `push(list, item)` | Append to list |
-| `keys(object)` | Get object keys |
-| `values(object)` | Get object values |
+
+| Function            | Description                       |
+| ------------------- | --------------------------------- |
+| `range(start, end)` | Generate a list of integers       |
+| `len(value)`        | Length of string, list, or object |
+| `str(value)`        | Convert to string                 |
+| `int(value)`        | Convert to integer                |
+| `float(value)`      | Convert to float                  |
+| `type(value)`       | Get type name                     |
+| `push(list, item)`  | Append to list                    |
+| `keys(object)`      | Get object keys                   |
+| `values(object)`    | Get object values                 |
+
 
 ## Methods
 
@@ -251,30 +253,6 @@ Source → Lexer → Tokens → Parser → AST → Interpreter
                                    (subprocess runners)
 ```
 
-## Project Structure
-
-```
-Fang/
-├── run.py               # Alternate entry point (python3 run.py ...)
-├── pyproject.toml        # Package config (pip install -e .)
-├── fang/
-│   ├── __init__.py
-│   ├── lexer.py          # Indentation-aware tokenizer
-│   ├── parser.py         # Recursive descent parser
-│   ├── ast_nodes.py      # AST node types
-│   ├── interpreter.py    # Tree-walk interpreter
-│   ├── bridge.py         # Python/JS/Ruby/PHP subprocess bridge
-│   ├── cli.py            # CLI runner & REPL
-│   └── errors.py         # Error types
-├── examples/
-│   ├── hello.fang        # Basics: variables, functions, ternary
-│   ├── bridge.fang       # Python bridge demo
-│   ├── collections.fang  # map/filter/reduce, arrow functions
-│   ├── objects.fang      # Objects, multi-line strings
-│   └── multi_runtime.fang # Python + JS + Ruby cross-runtime demo
-└── README.md
-```
-
 ## Requirements
 
 - Python 3.10+
@@ -282,3 +260,31 @@ Fang/
 - `node` on PATH (for `run javascript` / `run js` blocks, optional)
 - `ruby` on PATH (for `run ruby` / `run rb` blocks, optional)
 - `php` on PATH (for `run php` blocks, optional)
+
+
+
+## Why build Fang?
+
+Honestly, this is an **experiment**. It may grow into something more—or it may stay a playground. Either way, it was worth trying.
+
+In a past role I was an **engineering manager** leading teams across several stacks—mostly **Java**, **Python**, and **PHP**. I stayed hands-on, so I got used to jumping from unblocking something in PHP to debugging Python to reviewing Java. I enjoyed it. The hard part was **context switching**.
+
+On intense days, I’d move from Java to Python and catch myself typing **Java syntax inside Python**. Sometimes it took minutes to see what was wrong—usually funny in hindsight, rarely funny in the moment. I used to wonder: *what if that Java-ish Python actually ran?* Or **PHP and Python in the same file**, for real?
+
+In **2016**, at a university hackathon, our team got **JavaScript running inside Java** (the details are fuzzy now) to solve a niche problem—we placed and won prizes. That idea stuck: **multiple languages, one place**.
+
+Fang is those threads combined: coordination without splitting everything into separate repos and processes by hand. I’d wanted to try something like this for years. With a bit of **AI assistance** and a bout of **insomnia**, I finally built the first version on the night of **27–28 March 2026**.
+
+If you read this far: thanks—and feel free to say hello on [X](https://x.com/c-spydo) or [LinkedIn](https://www.linkedin.com/in/c-spydo/). (Links are also under **[Credits](#credits)**.)
+
+Cheers,  
+Samson
+
+## Credits
+
+Fang is created and maintained by **Samson Okemakinde**.
+
+- GitHub: [@C-Spydo](https://github.com/C-Spydo)
+- X (Twitter): [@c-spydo](https://x.com/c-spydo)
+- LinkedIn: [c-spydo](https://www.linkedin.com/in/c-spydo/)
+
