@@ -1,0 +1,36 @@
+// Objects, data manipulation, and functions
+
+person = {"name": "Alice", "age": 30}
+chant person
+
+items = [
+    {"id": 1, "label": "Alpha"},
+    {"id": 2, "label": "Beta"},
+    {"id": 3, "label": "Gamma"}
+]
+
+for item in items:
+    chant item
+
+chant "Total items: $items.length"
+
+// Function with default argument
+def describe(thing, prefix="Item"):
+    chant "$prefix: $thing"
+
+for item in items:
+    describe(item["label"])
+
+// Compute with Python using host data
+summary = run python:
+    labels = [i["label"] for i in items]
+    return ", ".join(labels)
+
+chant "Labels: $summary"
+
+// Multi-line string
+greeting = """
+Welcome to Fang!
+A multi-runtime DSL.
+"""
+chant greeting.trim()

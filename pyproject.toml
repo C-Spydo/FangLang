@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fang-lang"
+version = "0.1.0"
+description = "Fang — A minimal multi-runtime DSL with embedded Python/PHP execution"
+requires-python = ">=3.10"
+
+[project.scripts]
+fang = "fang.cli:main"

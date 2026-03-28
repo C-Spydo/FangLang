@@ -1,0 +1,36 @@
+// Collections: map, filter, reduce, arrow functions
+
+nums = [1, 2, 3, 4, 5]
+
+// Map with arrow function
+doubled = nums.map(n => n * 2)
+chant "Doubled: $doubled"
+
+// Filter
+evens = nums.filter(n => n % 2 == 0)
+chant "Evens: $evens"
+
+// Reduce
+total = nums.reduce((acc, n) => acc + n, 0)
+chant "Total: $total"
+
+// Chaining
+result = nums.filter(n => n > 2).map(n => n * 10)
+chant "Filtered & mapped: $result"
+
+// String methods
+msg = "  Hello, Fang!  "
+chant msg.trim()
+chant msg.trim().upper()
+chant msg.trim().lower()
+
+// List methods
+fruits = ["banana", "apple", "cherry"]
+chant fruits.join(", ")
+chant fruits.contains("apple")
+chant fruits.length
+
+// Object iteration
+config = {"host": "localhost", "port": 8080, "debug": true}
+for key, value in config:
+    chant "$key = $value"

@@ -1,0 +1,37 @@
+// Multi-runtime demo — Python, JavaScript, Ruby, PHP
+
+nums = [1, 2, 3, 4, 5]
+
+// Python: list comprehension
+squares = run python:
+    return [n ** 2 for n in nums]
+chant "Python squares: $squares"
+
+// JavaScript: array methods
+doubled = run js:
+    return nums.map(n => n * 2)
+chant "JS doubled: $doubled"
+
+// Ruby: array methods
+sum = run ruby:
+    return nums.reduce(:+)
+chant "Ruby sum: $sum"
+
+// PHP: built-ins on host array
+product = run php:
+    $result = array_product($nums);
+    return $result;
+chant "PHP product: $product"
+
+// Chain results across runtimes
+big_squares = run python:
+    return [s for s in squares if s > 9]
+
+labels = run js:
+    return big_squares.map(n => "val:" + n)
+chant "JS labels from Python data: $labels"
+
+joined = run php:
+    $result = implode(",", $labels);
+    return $result;
+chant "PHP implode(labels): $joined"

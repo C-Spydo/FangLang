@@ -1,0 +1,1 @@
+# Fang has no external dependencies — stdlib only

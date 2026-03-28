@@ -1,0 +1,36 @@
+// Fang bridge demo — Python + PHP
+
+nums = [1, 2, 3, 4, 5]
+
+// Use Python to compute squares
+squares = run python:
+    result = [n * n for n in nums]
+    return result
+
+chant "Squares: $squares"
+
+// Sum the same list with PHP
+total = run php:
+    $result = array_sum($nums);
+    return $result;
+
+chant "PHP array_sum(nums): $total"
+
+// Filter with Python
+big = run python:
+    result = [s for s in squares if s > 4]
+    return result
+
+chant "Big squares: $big"
+
+// Format with PHP (host data in, string out)
+summary = run php:
+    $result = implode(" | ", $squares);
+    return $result;
+
+chant "PHP summary: $summary"
+
+// Iterate and branch
+for s in squares:
+    label = "large" if s > 9 else "small"
+    chant "$s is $label"

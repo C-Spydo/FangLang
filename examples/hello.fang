@@ -1,0 +1,34 @@
+// Basic Fang program — variables, conditionals, loops, functions
+
+name = "World"
+x = 10
+
+chant "Hello, $name!"
+chant "x = $x"
+
+if x > 5:
+    chant "x is large"
+else:
+    chant "x is small"
+
+// Inline ternary
+label = "big" if x > 5 else "small"
+chant "Label: $label"
+
+// Loops
+nums = [1, 2, 3, 4, 5]
+for n in nums:
+    chant n
+
+// Shorthand operators
+total = 0
+for n in nums:
+    total += n
+chant "Sum: $total"
+
+// Functions
+def greet(who="World"):
+    chant "Hello, $who!"
+
+greet("Fang")
+greet()
